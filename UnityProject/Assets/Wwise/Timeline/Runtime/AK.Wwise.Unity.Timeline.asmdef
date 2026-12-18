@@ -8,7 +8,7 @@
         "AK.Wwise.Unity.ProjectDatabase"
     ],
     "includePlatforms": [],
-    "excludePlatforms": [],
+    "excludePlatforms": ["WebGL"],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
