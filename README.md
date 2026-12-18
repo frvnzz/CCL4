@@ -4,6 +4,7 @@ Deadwood is a first-person wave shooter made with Unity 6. You fight off zombies
 
 Four students built the game in the summer semester of 2025 as Group 8 of the course CCL4, part of Creative Computing at the University of Applied Sciences St. Pölten (USTP).
 
+- [Play in the browser](https://frvnzz.github.io/CCL4/) (needs a keyboard and mouse)
 - [Download version 1.0](https://github.com/frvnzz/CCL4/releases/tag/v1.0) for macOS or Windows
 - [Project report](./eCampusSubmission/Documentation/ProjectReport.md)
 - [Presentation slides](./eCampusSubmission/Presentation/CCL4_presentation.pptx)
@@ -69,12 +70,18 @@ We modelled the zombies, weapons, explosive barrel, car and house ourselves. The
 - Universal Render Pipeline
 - Unity Input System for the controls
 - Unity AI Navigation (NavMesh) for the enemies
-- Wwise 2024.1.3 for the audio
+- Wwise 2024.1.3 for the audio of the desktop versions
 - Blender for the 3D models and animations
+
+## Web Version
+
+The [browser version](https://frvnzz.github.io/CCL4/) was added after the submission. Its source changes are kept on the separate branch [`feature/webgl-build`](https://github.com/frvnzz/CCL4/tree/feature/webgl-build), so `main` stays as it was submitted apart from documentation. The built files are on the branch [`gh-pages`](https://github.com/frvnzz/CCL4/tree/gh-pages), which GitHub Pages serves.
+
+The web version plays its sounds through Unity's built-in audio, because the project's Wwise integration only includes the Mac and Windows plugins. The desktop versions use Wwise.
 
 ## Running the Project
 
-To just play the game, download the [release](https://github.com/frvnzz/CCL4/releases/tag/v1.0) and follow the notes there. To open the project in Unity:
+To just play the desktop version, download the [release](https://github.com/frvnzz/CCL4/releases/tag/v1.0) and follow the notes there. To open the project in Unity:
 
 1. **Install Unity 6.** The project was developed with version `6000.0.50f1`.
 
