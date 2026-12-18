@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deadwood</title>
+  <meta name="description" content="Deadwood, a wave-based zombie shooter. Play it in the browser.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+
+  <main id="loading">
+    <img src="icon.png" alt="" width="112" height="112">
+    <h1>Deadwood</h1>
+    <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span id="fill"></span></div>
+    <p id="status">Loading</p>
+
+    <dl>
+      <div><dt>W A S D</dt><dd>Move</dd></div>
+      <div><dt>Shift</dt><dd>Sprint</dd></div>
+      <div><dt>Space</dt><dd>Jump</dd></div>
+      <div><dt>Mouse</dt><dd>Look and shoot</dd></div>
+      <div><dt>Wheel</dt><dd>Switch weapon</dd></div>
+      <div><dt>R</dt><dd>Reload</dd></div>
+      <div><dt>Esc</dt><dd>Pause</dd></div>
+    </dl>
+
+    <footer>
+      Made by Selina Hacker, Alikhan Manat, Marcus Fichtinger and Franz-Aurel Huber.
+      <a href="https://github.com/frvnzz/CCL4">Source on GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const loading = document.getElementById("loading");
+    const bar = document.getElementById("bar");
+    const fill = document.getElementById("fill");
+    const status = document.getElementById("status");
+
+    const config = {
+      dataUrl: "Build/Deadwood.data.unityweb",
+      frameworkUrl: "Build/Deadwood.framework.js.unityweb",
+      codeUrl: "Build/Deadwood.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Deadwood",
+      productVersion: "0.1.0",
+      showBanner: (message, type) => {
+        console[type === "error" ? "error" : "warn"](message);
+        if (type === "error") fail(message);
+      },
+    };
+
+    function fail(message) {
+      loading.hidden = false;
+      loading.classList.add("failed");
+      status.textContent = "The game could not start. " + message;
+    }
+
+    function start() {
+      const script = document.createElement("script");
+      script.src = "Build/Deadwood.loader.js";
+      script.onerror = () => fail("The loader file is missing.");
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          const percent = Math.round(progress * 100);
+          fill.style.width = percent + "%";
+          bar.setAttribute("aria-valuenow", percent);
+          status.textContent = percent < 90 ? "Loading " + percent + "%" : "Starting";
+        }).then(() => {
+          loading.hidden = true;
+          canvas.focus();
+        }).catch((error) => fail(String(error)));
+      };
+      document.body.appendChild(script);
+    }
+
+    canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
+    if (window.matchMedia("(any-pointer: fine)").matches) {
+      start();
+    } else {
+      loading.classList.add("failed");
+      status.textContent = "Deadwood needs a keyboard and a mouse. Open this page on a computer.";
+    }
+  </script>
+</body>
+</html>
