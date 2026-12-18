@@ -55,14 +55,14 @@ We modelled the zombies, weapons, explosive barrel, car and house ourselves. The
 
 | Action | Input |
 | --- | --- |
-| Move | `W` `A` `S` `D` or arrow keys |
-| Look around | Mouse |
-| Sprint | Left `Shift` |
-| Jump | `Space` |
-| Shoot | Left mouse button |
-| Reload | `R` |
-| Switch weapon | Mouse wheel |
-| Pause and resume | `Esc` |
+| Move | ![W, A, S, D](https://capstroke.github.io/proof/wasd.svg) or ![Arrow keys](https://capstroke.github.io/proof/arrows.svg) |
+| Look around | ![Move the mouse](https://capstroke.github.io/proof/mousemove.svg) |
+| Sprint | ![Left Shift](https://capstroke.github.io/proof/leftshift.svg) |
+| Jump | ![Space](https://capstroke.github.io/proof/space.svg) |
+| Shoot | ![Left click](https://capstroke.github.io/proof/click.svg) |
+| Reload | ![R](https://capstroke.github.io/proof/r.svg) |
+| Switch weapon | ![Mouse wheel](https://capstroke.github.io/proof/scroll.svg) |
+| Pause and resume | ![Esc](https://capstroke.github.io/proof/esc.svg) |
 
 ## Built With
 
