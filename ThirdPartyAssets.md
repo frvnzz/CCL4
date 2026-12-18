@@ -1,7 +1,7 @@
 # Third-Party Assets Used in This Project
 
-These assets are not included in the repository due to license restrictions and to avoid redistribution.  
-They are all free but you will need to download them manually from the [Unity Asset Store](https://assetstore.unity.com/).
+These assets are not included in the repository due to license restrictions and to avoid redistribution.
+They are all free, but you will need to download them manually from the [Unity Asset Store](https://assetstore.unity.com/).
 
 ## Asset Links
 - [URP Stylized Water Shader - Proto Series](https://assetstore.unity.com/packages/vfx/shaders/urp-stylized-water-shader-proto-series-187485)
@@ -23,12 +23,11 @@ They are all free but you will need to download them manually from the [Unity As
 - [Particle Pack](https://assetstore.unity.com/packages/vfx/particles/particle-pack-127325)
 - [Stylized M4 Assault Rifle with Scope Complete Kit with Gunshot VFX and Sound - Hand Painted AR Machine Gun Automatic Rifle](https://assetstore.unity.com/packages/3d/props/guns/stylized-m4-assault-rifle-with-scope-complete-kit-with-gunshot-v-178197)
 
-#
+## How to Import
 
-### How to Import
-1. Add the Assets listed above to your Unity Account  
-2. Open the Project  
-3. Go to **Window > Package Manager** and click **My Assets**  
-4. Download and import each asset into the project. Ensure the assets are imported into the prepared folder (`Assets/AssetStore`) to maintain organization.  
-   - **Note:** This folder structure is also important to properly exclude the assets from version control. (see `UnityProject/.gitignore`)
-5. With some of the assets, it may be necessary to use the **Render Pipeline Converter** to convert the assets to the project's render pipeline (e.g., URP or HDRP). To access the converter, go to **Window > Rendering > Render Pipeline Converter**.
+1. Add the assets listed above to your Unity account.
+2. Open the project.
+3. Go to **Window > Package Manager** and click **My Assets**.
+4. Download and import each asset into the project. Ensure the assets are imported into the prepared folder (`Assets/AssetStore`) to maintain organization.
+   - **Note:** This folder structure is also important to properly exclude the assets from version control (see [`UnityProject/.gitignore`](./UnityProject/.gitignore)).
+5. With some of the assets, it may be necessary to use the **Render Pipeline Converter** to convert the assets to the project's render pipeline (URP). To access the converter, go to **Window > Rendering > Render Pipeline Converter**.
