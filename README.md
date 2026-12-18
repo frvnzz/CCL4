@@ -2,7 +2,7 @@
 
 Deadwood is a first-person wave shooter made with Unity 6. You fight off zombies on an outdoor map by a lake, and every wave brings more of them than the last. The look is cartoony and blocky, inspired by Call of Mini: Zombies, a mobile game we played as kids that is no longer available in the app stores.
 
-Four students built the game in the summer semester of 2025 as Group 8 of the course CCL4, part of Creative Computing at the University of Applied Sciences St. Pölten (USTP).
+Four students built the game in the summer semester of 2025 as Group 8 of the course CCL4, part of the bachelor programme [Creative Computing](https://www.ustp.at/en/study-programmes/media-digital-technologies/creative-computing) at the University of Applied Sciences St. Pölten (USTP).
 
 - [Play in the browser](https://frvnzz.github.io/CCL4/) (needs a keyboard and mouse)
 - [Download version 1.0](https://github.com/frvnzz/CCL4/releases/tag/v1.0) for macOS or Windows
