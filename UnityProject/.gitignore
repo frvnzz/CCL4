@@ -145,3 +145,6 @@ GeneratedSoundBanks/*
 WwiseProject/GeneratedSoundBanks/
 WwiseProject/.cache/
 WwiseProject/.sourcecontrol/
+# Sounds imported temporarily by the web build
+/[Aa]ssets/Resources/WebAudio/
+/[Aa]ssets/Resources/WebAudio.meta

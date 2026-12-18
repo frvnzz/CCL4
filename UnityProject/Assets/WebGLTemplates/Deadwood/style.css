@@ -1,0 +1,123 @@
+@font-face {
+  font-family: "RocketFuel";
+  src: url("RocketFuelItal.otf");
+}
+
+@font-face {
+  font-family: "Metropolitano";
+  src: url("Metropolitano-Regular.ttf");
+}
+
+:root {
+  --ground: #14110f;
+  --amber: #f2b233;
+  --bone: #e6dfd0;
+  --dust: #a59b8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--ground);
+  color: var(--bone);
+  font-family: "Metropolitano", sans-serif;
+  overflow: hidden;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--ground);
+  overflow: auto;
+}
+
+#loading[hidden] {
+  display: none;
+}
+
+h1 {
+  margin: 20px 0 28px;
+  font: normal clamp(48px, 9vw, 104px) / 1 "RocketFuel", sans-serif;
+}
+
+#bar {
+  width: min(420px, 80vw);
+  height: 6px;
+  background: #2b2622;
+}
+
+#fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--amber);
+}
+
+.failed #bar {
+  display: none;
+}
+
+#status {
+  margin: 14px 0 44px;
+  max-width: 46ch;
+  text-align: center;
+  color: var(--dust);
+  font-variant-numeric: tabular-nums;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 10px 48px;
+  margin: 0;
+}
+
+dl div {
+  display: flex;
+  gap: 16px;
+}
+
+dt {
+  min-width: 76px;
+  color: var(--amber);
+}
+
+dd {
+  margin: 0;
+}
+
+footer {
+  margin-top: 48px;
+  color: var(--dust);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+a {
+  color: var(--bone);
+}
+
+@media (max-width: 520px) {
+  dl {
+    grid-template-columns: auto;
+  }
+}
