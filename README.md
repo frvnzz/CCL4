@@ -64,4 +64,132 @@ The test scene shows a player capsule that is followed by the enemy capsule that
 
 ### System infrastructure
 #### Class diagram:
-![Class diagram (NOT FINISHED, still needs to be consolidated)](./img/include.svg)
+```mermaid
+classDiagram
+    direction TB
+
+    class GameManager {
+        +GameManager instance$
+        +int maxHealth
+        +float mouseSensitivity
+        +float MasterVolume
+        +bool LimitEnemySpawns
+        +TakeDamage(int damage) void
+        +AddScore(int score) void
+        +GameOver() void
+        +ResetGame() void
+    }
+    class SpawnController {
+        -Transform[] spawnPoints
+        -GameObject[] enemyPrefabs
+        -int maxEnemiesAlive
+        -HandleInfiniteWaves() IEnumerator
+        -SpawnRandomEnemy() void
+        -SpawnRandomCrate() void
+    }
+    class AIController {
+        -NavMeshAgent agent
+        -int health
+        -int attackDamage
+        +event Action OnEnemyDefeated
+        +AttackPlayer() void
+        +TakeDamage(int amount) void
+        +DestroyEnemy() void
+    }
+    class Explosive {
+        +float explosionRadius
+        +int explosionDamage
+        +Explode() void
+    }
+    class AmmoBoxPickup {
+        +GameObject weaponPrefab
+        +int ammoAmount
+        -OnTriggerEnter(Collider other) void
+    }
+    class WeaponManager {
+        +GameObject[] gunPrefabs
+        +int CurrentAmmo
+        +int TotalAmmo
+        +AddAmmo(GameObject weaponPrefab, int amount) void
+        -Fire() void
+        -Reload() IEnumerator
+        -EquipGun(int index) void
+    }
+    class WeaponInstance {
+        +GameObject Prefab
+        +int CurrentAmmo
+        +int TotalAmmo
+        +ResetAmmo() void
+    }
+    class GunStats {
+        +int damage
+        +float fireRate
+        +int maxAmmo
+        +bool isAutomatic
+    }
+    class WeaponWobble {
+        +AddKnockback(float amount) void
+        +PlayReloadAnimation(float reloadTime) IEnumerator
+    }
+    class PlayerCamera {
+        +Transform CameraTransform
+        +Vector2 LookInput
+    }
+    class PlayerMovement {
+        +float moveSpeed
+        +float sprintSpeed
+        +float jumpForce
+        +Vector2 MoveInput
+    }
+    class HUD {
+        +HUD instance$
+        +SetHealth(int health) void
+        +SetAmmo(int current, int total) void
+        +SetScore(int score) void
+        +ShowGameOver(bool show) void
+        +ShowPauseMenu(bool show) void
+    }
+    class PauseManager {
+        +PauseGame() void
+        +ResumeGame() void
+    }
+    class ScorePopup {
+        +Init(int score) void
+    }
+    class DamageVignette {
+        +ShowVignette() void
+    }
+    class SliderSettings {
+        +Slider sensitivitySlider
+    }
+    class SliderVolume {
+        +Slider volumeSlider
+    }
+    class HandleToggle {
+        +ToggleActive() void
+    }
+
+    SliderSettings ..> GameManager
+    SliderVolume ..> GameManager
+    HandleToggle ..> GameManager
+    GameManager <.. SpawnController
+    GameManager <.. AIController : damage, score
+    GameManager --> WeaponManager
+    PlayerCamera ..> GameManager
+    GameManager ..> HUD
+    PauseManager ..> HUD
+    HUD --> ScorePopup
+    HUD --> DamageVignette
+    SpawnController ..> AIController : spawns
+    AIController <.. Explosive : damages
+    AIController <.. WeaponManager : damages
+    Explosive <.. WeaponManager : triggers
+    AmmoBoxPickup ..> WeaponManager : adds ammo
+    WeaponManager *-- "0..*" WeaponInstance
+    WeaponInstance --> GunStats
+    WeaponManager --> WeaponWobble
+    WeaponManager --> PlayerCamera
+    WeaponManager --> PlayerMovement
+    WeaponWobble --> PlayerCamera
+    WeaponWobble --> PlayerMovement
+```
